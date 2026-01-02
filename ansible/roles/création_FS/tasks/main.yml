@@ -1,0 +1,38 @@
+---
+- name: Vérifier que les volumes existent
+  ansible.builtin.stat:
+    path: "{{ item.device }}"
+  loop: "{{ volumes }}"
+  register: volume_check
+
+- name: Fail si un volume n'existe pas
+  ansible.builtin.fail:
+    msg: "Le volume {{ item.item.device }} n'existe pas !"
+  when: not item.stat.exists
+  loop: "{{ volume_check.results }}"
+
+- name: Créer le filesystem si nécessaire
+  ansible.builtin.filesystem:
+    fstype: ext4
+    dev: "{{ item.device }}"
+  loop: "{{ volumes }}"
+  register: fs_creation 
+  ignore_errors: yes
+
+
+- name: Créer les points de montage
+  ansible.builtin.file:
+    path: "{{ item.mount_point }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  loop: "{{ volumes }}"
+
+- name: Monter les volumes de façon permanente
+  ansible.builtin.mount:
+    path: "{{ item.mount_point }}"
+    src: "{{ item.device }}"
+    fstype: ext4
+    state: mounted
+  loop: "{{ volumes }}"

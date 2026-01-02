@@ -1,0 +1,6 @@
+---
+- name: Restart Apache
+  systemd:
+    name: "{{ apache_service }}"
+    state: restarted
+  become: true

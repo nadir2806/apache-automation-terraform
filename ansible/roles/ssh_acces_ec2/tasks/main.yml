@@ -1,0 +1,12 @@
+---
+- name: "Charger les clés publiques depuis le fichier JSON"
+  set_fact:
+    user_keys: "{{ lookup('file', utilisateur_autorise) | from_json }}"
+
+- name: "Ajouter les clés publiques sur l'utilisateur cible"
+  authorized_key:
+    user: "{{ target_group }}"
+    key: "{{ item.PublicKey }}"
+  loop: "{{ user_keys }}"
+  loop_control:
+    label: "{{ item.Name }}"

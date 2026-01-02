@@ -1,0 +1,12 @@
+{{ logrotate_path }}/{{ logrotate_files }} {
+    {{ logrotate_frequency }}
+    rotate {{ logrotate_rotate }}
+    {% if logrotate_compress %}compress{% endif %}
+    missingok
+    notifempty
+    create {{ logrotate_mode }} {{ logrotate_owner }} {{ logrotate_group }}
+    sharedscripts
+    postrotate
+        systemctl reload apache2 > /dev/null 2>/dev/null || true
+    endscript
+}

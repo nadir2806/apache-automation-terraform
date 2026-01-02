@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Hello Kuikvengers</title>
+    <style>
+        /* Body avec dégradé vert */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #a8e6a3, #28a745);
+            color: #155724;
+            text-align: center;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 50px;
+            margin: 0;
+        }
+
+        /* Animation du titre */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #ffffff;
+            font-size: 3em;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease-out;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Style des cartes info */
+        .info-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px 30px;
+            border-radius: 15px;
+            margin: 15px auto;
+            display: inline-block;
+            min-width: 250px;
+            font-size: 1.2em;
+            color: #155724;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: transform 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-card span {
+            font-weight: bold;
+            color: #28a745;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 50px;
+            font-size: 1em;
+            color: #ffffff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <h1>Hello Kuikvengers from {{ inventory_hostname }}!</h1>
+
+    <div class="info-card">IP Address: <span>{{ ansible_default_ipv4.address }}</span></div>
+    <div class="info-card">OS Type: <span>{{ ansible_os_family }} {{ ansible_distribution }} {{ ansible_distribution_version }}</span></div>
+    <div class="info-card">Total Memory: <span>{{ (ansible_memtotal_mb / 1024) | round(2) }} GB</span></div>
+
+    <div class="footer">✨ Welcome to the Kuikvengers universe! ✨</div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+---
+- name: Installer logrotate
+  apt:
+    name: logrotate
+    state: present
+  become: true
+
+- name: S'assurer que le répertoire de logs existe (EBS attaché)
+  file:
+    path: "{{ logrotate_path }}"
+    state: directory
+    owner: "{{ logrotate_owner }}"
+    group: "{{ logrotate_group }}"
+    mode: '0755'
+  become: true
+
+- name: Déployer la configuration logrotate pour Apache
+  template:
+    src: log_routate.j2
+    dest: /etc/logrotate.d/apache2_custom
+    owner: root
+    group: root
+    mode: '0644'
+  become: true

@@ -1,0 +1,2 @@
+utilisateur_autorise : "/home/nadir/terraform-projet/ansible/roles/ssh_acces_ec2/files/files.json"
+target_group : "ubuntu"

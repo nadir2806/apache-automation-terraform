@@ -1,0 +1,10 @@
+---
+- name: Déploiement multi-rôles sur EC2
+  hosts: all                
+  become: true                
+  gather_facts: true        
+  roles: 
+    - ssh_acces_ec2
+    - création_FS                 
+    - install_apache2
+    - logrotate 

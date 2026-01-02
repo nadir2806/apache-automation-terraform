@@ -1,0 +1,45 @@
+---
+- name: Mettre à jour la liste des paquets
+  apt:
+    update_cache: yes
+    cache_valid_time: 3600
+  become: true
+
+- name: Installer Apache
+  apt:
+    name: "{{ apache_package }}"
+    state: present
+  become: true
+
+- name: S'assurer que le service Apache est démarré et activé
+  systemd:
+    name: "{{ apache_service }}"
+    state: started
+    enabled: yes
+  become: true 
+
+- name: S'assurer que le répertoire de logs existe (EBS attaché)
+  file:
+    path: "{{ apache_document_root }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+  become: true
+
+
+- name: Déployer la page HTML personnalisée
+  template:
+    src: index.html.j2
+    dest: "{{ apache_document_root }}/index.html"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart Apache
+  become: true
+
+- name: Autoriser HTTP via UFW
+  ufw:
+    rule: allow
+    name: 'Apache Full'
+  become: true

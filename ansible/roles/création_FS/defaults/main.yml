@@ -1,0 +1,7 @@
+---
+# devices et leurs points de montage
+volumes:
+  - device: "/dev/xvdf"
+    mount_point: "/var/www"
+  - device: "/dev/xvdg"
+    mount_point: "/var/log/apache2"

@@ -1,0 +1,10 @@
+---
+logrotate_path: /var/log/apache2   
+logrotate_files: "*.log"           # tous les fichiers log
+logrotate_rotate: 5                 # garder 5 derniers logs
+logrotate_compress: true            # compresser les anciens logs
+logrotate_frequency: daily         
+logrotate_owner: root
+logrotate_group: adm                 
+logrotate_mode: "0640"              # permissions des nouveaux fichiers
+ 
